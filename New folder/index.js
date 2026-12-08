@@ -1,0 +1,50 @@
+
+require('dotenv').config()
+const cookieParser = require('cookie-parser')
+
+const express = require("express")
+const router = require("./routes/api/v1")
+const mongoDBConnect = require('./db/mongodb')
+const cors = require('cors')
+const passport = require('passport');
+const session = require("express-session");
+const googleAuthProvider = require("./service/googleProvider");
+
+const app = express()
+app.use(cookieParser())
+
+app.use('/public', express.static('public'));
+
+app.use(express.json())
+
+console.log("ssss",process.env.EXPRESS_SESSION_KEY);
+
+app.use(session({
+  secret: "sdfkjuablify9f3ehblkhfwlug",
+  resave: true,
+  saveUninitialized: true,
+  cookie: { secure: false }
+}));
+
+app.use(passport.initialize());
+app.use(passport.session());
+
+googleAuthProvider()
+
+app.use(cors({
+  origin: 'http://localhost:5173',
+  credentials: true
+}))
+app.use("/api/v1", router)
+
+mongoDBConnect();
+
+
+
+app.listen(process.env.PORT, () => {
+  console.log(`Server is running on port ${process.env.PORT}`)
+})
+
+
+
+
