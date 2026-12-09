@@ -5,7 +5,7 @@ const Users = require('../model/user.model');
 
 const googleAuthProvider = async () => {
     try {
-        console.log("process.env.GOOGLE_CLIENT_ID", process.env.GOOGLE_CLIENT_ID, process.env.GOOGLE_CLIENT_SECRET);
+        // console.log("process.env.GOOGLE_CLIENT_ID", process.env.GOOGLE_CLIENT_ID, process.env.GOOGLE_CLIENT_SECRET);
 
         await passport.use(new GoogleStrategy({
             clientID: process.env.GOOGLE_CLIENT_ID,

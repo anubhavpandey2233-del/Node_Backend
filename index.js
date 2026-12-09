@@ -1,4 +1,5 @@
-
+const dns = require("node:dns");
+dns.setServers(["8.8.8.8", "1.1.1.1"]);
 require('dotenv').config()
 const cookieParser = require('cookie-parser')
 
@@ -9,6 +10,7 @@ const cors = require('cors')
 const passport = require('passport');
 const session = require("express-session");
 const googleAuthProvider = require("./service/googleProvider");
+const facebookAuthProvider = require('./service/facebookAuthProvider')
 
 const app = express()
 app.use(cookieParser())
@@ -28,7 +30,8 @@ app.use(session({
 app.use(passport.initialize());
 app.use(passport.session());
 
-googleAuthProvider()
+googleAuthProvider();
+facebookAuthProvider();
 
 app.use(cors({
   origin: 'http://localhost:5173',
