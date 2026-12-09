@@ -34,8 +34,6 @@ const facebookAuthProvider = async () => {
         ));
     } catch (error) {
         console.log("facebook logged in error", error);
-
-
     }
 }
 module.exports = facebookAuthProvider

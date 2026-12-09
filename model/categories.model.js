@@ -17,9 +17,17 @@ const categoriesSchema = new mongoose.Schema(
             type: String,
             trim: true
         },
+        // category_img: {
+        //     type: Array,
+        //     trim: true
+        // }
         category_img: {
-            type: Array,
-            trim: true
+            public_id: {
+                type: String,
+            },
+            url: {
+                type: String,
+            }
         }
     },
     {

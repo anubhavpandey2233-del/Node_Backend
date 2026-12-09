@@ -11,7 +11,7 @@ router.get('/getCategory/:_id', getCategory)
 
 router.get('/getAllCategory', auth(['user', 'admin', 'teacher']), getAllCategories)
 
-router.post('/postCategory', upload.array('category_img', 6), auth(['user', 'admin', 'teacher']), addCategories) //upload.single uploads inly single img
+router.post('/postCategory', upload.single('category_img'), auth(['user', 'admin', 'teacher']), addCategories) //upload.single uploads only single img
 
 router.put('/updateCategory/:_id',  auth(['user', 'admin', 'teacher']),editCategories)
 

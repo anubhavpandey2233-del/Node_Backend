@@ -5,7 +5,7 @@ const Users = require("../model/user.model")
 const auth = (roles) => async (req, res, next) => {
     try {
 
-        console.log("roles", roles);
+        // console.log("roles", roles);
 
 
         const token = req.cookies.accessToken || req.headers.authorization?.replace("Bearer", "")
@@ -21,7 +21,7 @@ const auth = (roles) => async (req, res, next) => {
         const verifyToken = await jwt.verify(token, process.env.ACCESS_SECRET)
 
         const user = await Users.findById(verifyToken._id)
-        console.log("user", user);
+        // console.log("user", user);
 
         if (!user) {
             return res.status(400).json({

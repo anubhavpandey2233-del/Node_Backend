@@ -1,4 +1,6 @@
 const Categories = require("../model/categories.model")
+const { uploadImg, deleteImg } = require("../service/cloudinary")
+const fs = require("fs")
 
 
 const getCategory = async (req, res) => {
@@ -31,8 +33,8 @@ const getCategory = async (req, res) => {
 const getAllCategories = async (req, res) => {
     const CategoryData = await Categories.find()
 
-    console.log("useruserrrrrrrrr",req.user);
-    
+    // console.log("useruserrrrrrrrr", req.user);
+
 
     try {
         if (!CategoryData) {
@@ -59,27 +61,37 @@ const getAllCategories = async (req, res) => {
 }
 
 const addCategories = async (req, res) => {
-    console.log(req.body);
-    console.log("Controller", req?.files);
+    // console.log(req.body);
+    // console.log("Controller", req?.files);
 
-    let allFiles = []
+    // let allFiles = []
 
-    req?.files?.map((v) => {
-        allFiles?.push(v.path)
-    })
+    // req?.files?.map((v) => {
+    //     allFiles?.push(v.path)
+    // })
 
-    let obj={}
+    // let obj = {}
 
-    if(req?.body?.category_id !== 'null'){
-        obj ={...req?.body, category_img: allFiles, parent_category_id:req?.body?.category_id }
-    }else{
-        obj = { ...req?.body, category_img: allFiles}
-       
-    }
+    const { public_id, url } = await uploadImg(req?.file?.path, "category_Images")
 
-     console.log("objobjobjobjobj",obj)
-// ..............
-    const AddCategory = await Categories?.create(obj);
+    //     if(req?.body?.category_id !== 'null'){
+    //         obj ={...req?.body, category_img: allFiles, parent_category_id:req?.body?.category_id }
+    //     }else{
+    //         obj = { ...req?.body, category_img: allFiles}
+
+    //     }
+
+    //      console.log("objobjobjobjobj",obj)
+    // // ..............
+    const AddCategory = await Categories?.create({
+        ...req?.body,
+        category_img: {
+            public_id,
+            url
+        }
+    });
+
+    await fs.unlinkSync(req?.file?.path)
 
     try {
         if (!AddCategory) {
@@ -109,6 +121,9 @@ const deleteCategories = async (req, res) => {
 
         console.log("req.params._idreq.params._id", req.params._id);
 
+        const cat = await Categories.findById(req.params._id)
+
+        await deleteImg(cat?.category_img?.public_id)
 
         const DeleteCategory = await Categories.findByIdAndDelete(req.params._id)
 
@@ -138,24 +153,67 @@ const deleteCategories = async (req, res) => {
 const editCategories = async (req, res) => {
     try {
 
-        const EditCategory = await Categories.findByIdAndUpdate(
-            req.params._id,
-            req.body,
-            { new: true }
-        )
+        console.log("req?.file", req?.file);
 
-        if (!EditCategory) {
-            return res.status(400).json({
-                success: false,
-                data: null,
-                message: "Category not updated"
+        if (req?.file) {
+
+            const cat = await Categories.findById(req.params._id)
+
+            console.log("cat", cat);
+
+            await deleteImg(cat?.category_img?.public_id)
+
+            const { public_id, url } = await uploadImg(req?.file?.path)
+
+            await fs.unlinkSync(req?.file?.path)
+
+            const EditCategory = await Categories.findByIdAndUpdate(
+                req.params._id,
+                {
+                    ...req.body,
+                    category_img: {
+                        public_id,
+                        url
+                    }
+
+                },
+                { new: true }
+            )
+
+
+            if (!EditCategory) {
+                return res.status(400).json({
+                    success: false,
+                    data: null,
+                    message: "Category not updated"
+                })
+            }
+            res.status(200).json({
+                success: true,
+                data: EditCategory,
+                message: "Category updated"
+            })
+
+        } else {
+            const EditCategory = await Categories.findByIdAndUpdate(
+                req.params._id,
+                req.body,
+                { new: true }
+            )
+
+            if (!EditCategory) {
+                return res.status(400).json({
+                    success: false,
+                    data: null,
+                    message: "Category not updated"
+                })
+            }
+            res.status(200).json({
+                success: true,
+                data: EditCategory,
+                message: "Category updated"
             })
         }
-        res.status(200).json({
-            success: true,
-            data: EditCategory,
-            message: "Category updated"
-        })
 
     } catch (error) {
         res.status(500).json({

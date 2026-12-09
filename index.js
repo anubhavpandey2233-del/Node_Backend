@@ -19,7 +19,6 @@ app.use('/public', express.static('public'));
 
 app.use(express.json())
 
-console.log("ssss",process.env.EXPRESS_SESSION_KEY);
 
 app.use(session({
   secret: "sdfkjuablify9f3ehblkhfwlug",

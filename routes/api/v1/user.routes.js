@@ -71,7 +71,7 @@ router.get('/auth/facebook/callback',
             json({
                 success: true,
                 data: userDetail,
-                message: "logged with google successfully.."
+                message: "logged with facebook successfully.."
             })
     });
 
