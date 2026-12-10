@@ -5,6 +5,7 @@ const fonts = {
         normal: 'jsnode/fonts/DejaVuSans.ttf',
         bold: 'jsnode/fonts/DejaVuSans-Bold.ttf',
         italics: 'jsnode/fonts/DejaVuSans.ttf',
+        
         bolditalics: 'jsnode/fonts/DejaVuSans.ttf'
     }
 }
