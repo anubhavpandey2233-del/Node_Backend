@@ -6,13 +6,12 @@ cloudinary.config({
     api_secret: process.env.CLOUDINARY_CLOUD_SECRET
 });
 
-const uploadImg = async (imagePath, folderName) => {
+const uploadImg = async (imagePath) => {
     try {
         const options = {
             use_filename: true,
             unique_filename: false,
             overwrite: true,
-            asset_folder: folderName
         };
 
         const result = await cloudinary.uploader.upload(imagePath, options);

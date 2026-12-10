@@ -72,7 +72,7 @@ const addCategories = async (req, res) => {
 
     // let obj = {}
 
-    const { public_id, url } = await uploadImg(req?.file?.path, "category_Images")
+    const { public_id, url } = await uploadImg(req?.file?.path)
 
     //     if(req?.body?.category_id !== 'null'){
     //         obj ={...req?.body, category_img: allFiles, parent_category_id:req?.body?.category_id }
