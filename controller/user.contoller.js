@@ -3,6 +3,7 @@ const bcrypt = require("bcryptjs")
 const jwt = require("jsonwebtoken");
 const nodeMailer = require("../service/nodemailer");
 const twilloMailer = require("../service/twilloMailer");
+const createPdff = require("../service/makePdf");
 
 
 
@@ -444,6 +445,14 @@ const verifyUser = async (req, res) => {
     }
 }
 
+const testPdf= async (req, res) =>{
+    try {
+        await createPdff()
+    } catch (error) {
+            console.log(error);
+            
+    }
+}
 
 module.exports = {
     register,
@@ -454,5 +463,6 @@ module.exports = {
     verifyOtp,
     changePassword,
     verifyUser,
-    generateToken
+    generateToken,
+    testPdf
 }

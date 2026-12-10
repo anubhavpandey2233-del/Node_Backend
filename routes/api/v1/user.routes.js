@@ -1,5 +1,5 @@
 const express = require("express")
-const { register, login, generateNewTokens, logout, forgotPassword, verifyOtp, changePassword, verifyUser, generateToken } = require("../../../controller/user.contoller")
+const { register, login, generateNewTokens, logout, forgotPassword, verifyOtp, changePassword, verifyUser, generateToken, testPdf } = require("../../../controller/user.contoller")
 const router = express.Router()
 const passport = require("passport")
 const Users = require("../../../model/user.model")
@@ -14,6 +14,11 @@ router.post('/verifyOtp', verifyOtp)
 
 router.post('/changePassword', changePassword)
 router.post('/verifyUser', verifyUser)
+
+
+// ----------------Test pdf-----------------------
+
+router.get('/testPdf', testPdf)
 
 // ----------------Continue With Google Routes-----------------------
 
@@ -74,5 +79,9 @@ router.get('/auth/facebook/callback',
                 message: "logged with facebook successfully.."
             })
     });
+
+
+
+
 
 module.exports = router
