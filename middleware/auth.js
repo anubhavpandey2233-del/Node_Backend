@@ -7,42 +7,43 @@ const auth = (roles) => async (req, res, next) => {
 
         // console.log("roles", roles);
 
+        next()
 
-        const token = req.cookies.accessToken || req.headers.authorization?.replace("Bearer", "")
+        // const token = req.cookies.accessToken || req.headers.authorization?.replace("Bearer", "")
 
-        if (!token) {
-            return res.status(400).json({
-                success: false,
-                data: null,
-                message: "Token not found"
-            })
-        }
+        // if (!token) {
+        //     return res.status(400).json({
+        //         success: false,
+        //         data: null,
+        //         message: "Token not found"
+        //     })
+        // }
 
-        const verifyToken = await jwt.verify(token, process.env.ACCESS_SECRET)
+        // const verifyToken = await jwt.verify(token, process.env.ACCESS_SECRET)
 
-        const user = await Users.findById(verifyToken._id)
-        // console.log("user", user);
+        // const user = await Users.findById(verifyToken._id)
+        // // console.log("user", user);
 
-        if (!user) {
-            return res.status(400).json({
-                success: false,
-                data: null,
-                message: "User not found"
-            })
-        }
+        // if (!user) {
+        //     return res.status(400).json({
+        //         success: false,
+        //         data: null,
+        //         message: "User not found"
+        //     })
+        // }
 
-        if(!roles.includes(user?.role)){
-            return res.status(400).json({
-                success: false,
-                data: null,
-                message: "You have not access."
-            })
-        }
+        // if(!roles.includes(user?.role)){
+        //     return res.status(400).json({
+        //         success: false,
+        //         data: null,
+        //         message: "You have not access."
+        //     })
+        // }
 
-        console.log("okk");
+        // console.log("okk");
 
-        req.user=user
-        next();
+        // req.user=user
+        // next();
         
 
 

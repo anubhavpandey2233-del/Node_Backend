@@ -180,7 +180,6 @@ const editCategories = async (req, res) => {
                 { new: true }
             )
 
-
             if (!EditCategory) {
                 return res.status(400).json({
                     success: false,

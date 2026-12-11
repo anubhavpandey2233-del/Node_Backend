@@ -10,7 +10,8 @@ const cors = require('cors')
 const passport = require('passport');
 const session = require("express-session");
 const googleAuthProvider = require("./service/googleProvider");
-const facebookAuthProvider = require('./service/facebookAuthProvider')
+const facebookAuthProvider = require('./service/facebookAuthProvider');
+const socketIOConnect = require("./service/socketIO");
 
 const app = express()
 app.use(cookieParser())
@@ -29,6 +30,8 @@ app.use(session({
 app.use(passport.initialize());
 app.use(passport.session());
 
+socketIOConnect()
+
 googleAuthProvider();
 facebookAuthProvider();
 
@@ -38,8 +41,9 @@ app.use(cors({
 }))
 app.use("/api/v1", router)
 
-mongoDBConnect();
 
+
+mongoDBConnect();
 
 
 app.listen(process.env.PORT, () => {
