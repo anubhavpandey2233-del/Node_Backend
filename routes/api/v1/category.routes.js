@@ -15,8 +15,8 @@ router.post('/postCategory', upload.single('category_img'), auth(['user', 'admin
 
 router.put(
     '/updateCategory/:_id',
+    // auth(['user', 'admin', 'teacher']),
     upload.single('category_img'),
-    auth(['user', 'admin', 'teacher']),
     editCategories
 )
 
