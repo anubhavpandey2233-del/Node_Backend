@@ -7,7 +7,7 @@ const storage = multer.diskStorage({
   destination: function (req, file, cb) {
 
     console.log(req.body);
-    console.log("Multiple files",file);
+    // console.log("Multiple files",file);
 
     const filePath = path.join('public', 'images', file.fieldname)
 

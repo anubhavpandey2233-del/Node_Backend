@@ -155,11 +155,22 @@ const editCategories = async (req, res) => {
 
         console.log("req?.file", req?.file);
 
+        console.log("req?.bodyreq?.body", req?.body);
+
+        if (req?.body?.parent_category_id === 'undefined' || req?.body?.parent_category_id === undefined) {
+            delete req?.body?.parent_category_id
+        }
+
+        console.log("okk");
+        
+
         if (req?.file) {
 
             const cat = await Categories.findById(req.params._id)
 
             console.log("cat", cat);
+
+
 
             await deleteImg(cat?.category_img?.public_id)
 

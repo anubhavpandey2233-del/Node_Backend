@@ -27,7 +27,7 @@ const uploadImg = async (imagePath) => {
     } catch (error) {
         // console.log("error", error);
 
-        throw new error(`Cloudinary doc upload error ${error.message}`)
+        throw new Error(`Cloudinary doc upload error ${error.message}`)
 
     }
 }
@@ -36,7 +36,7 @@ const deleteImg = async (public_id) => {
     try {
         await cloudinary.uploader.destroy(public_id);
     } catch (error) {
-        throw new error(`Cloudinary doc delete error ${error.message}`)
+        throw new Error(`Cloudinary doc delete error ${error.message}`)
     }
 }
 

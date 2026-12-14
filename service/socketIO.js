@@ -18,10 +18,11 @@ const socketIOConnect = async () => {
                 console.log("msg", to, message);
                 io.to(to).emit("reciver_msg",message)
 
+            })
 
-
-                
-
+            socket.on("join_group",(group)=>{
+                console.log(group);
+                socket.join(group)
             })
 
             
