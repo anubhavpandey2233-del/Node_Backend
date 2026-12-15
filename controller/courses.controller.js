@@ -2,6 +2,7 @@ const Courses = require('../model/courses.model')
 const fs = require('fs');
 
 const getAllCourses = async (req, res) => {
+     //  #swagger.tags = ['Course']
     const courseData = await Courses.find()
 
     try {
@@ -28,6 +29,7 @@ const getAllCourses = async (req, res) => {
 }
 
 const getCourse = async (req, res) => {
+     //  #swagger.tags = ['Course']
     const CourseData = await Courses.findById(req.params._id)
 
     try {
@@ -55,6 +57,7 @@ const getCourse = async (req, res) => {
 }
 
 const addCourses = async (req, res) => {
+     //  #swagger.tags = ['Course']
     try {
         console.log("Course body:", req.body);
         console.log("Course files:", req.files);
@@ -87,6 +90,7 @@ const addCourses = async (req, res) => {
     }
 };
 const deleteCourse = async (req, res) => {
+     //  #swagger.tags = ['Course']
     try {
 
         console.log("req.params._idreq.params._id", req.params._id);
@@ -117,6 +121,7 @@ const deleteCourse = async (req, res) => {
 }
 
 const editCourse = async (req, res) => {
+     //  #swagger.tags = ['Course']
     try {
 
         //1. only change data
@@ -210,7 +215,7 @@ const editCourse = async (req, res) => {
 }
 
 const searchbyname = async (req, res) => {
-
+     //  #swagger.tags = ['Course']
     try {
 
         const CourseData = await Courses.aggregate(

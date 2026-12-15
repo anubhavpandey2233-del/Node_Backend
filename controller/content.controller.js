@@ -2,6 +2,7 @@ const Content = require('../model/content.model')
 const fs = require('fs');
 
 const getAllContent = async (req, res) => {
+      //  #swagger.tags = ['Content']
     const contentData = await Content.find()
 
     try {
@@ -28,6 +29,7 @@ const getAllContent = async (req, res) => {
 }
 
 const getContent = async (req, res) => {
+     //  #swagger.tags = ['Content']
     const contentData = await Content.findById(req.params._id)
 
     try {
@@ -55,6 +57,7 @@ const getContent = async (req, res) => {
 }
 
 const addContent = async (req, res) => {
+     //  #swagger.tags = ['Content']
     try {
         console.log("contentData body:", req.body);
         console.log("contentData file:", req.file);
@@ -81,6 +84,7 @@ const addContent = async (req, res) => {
     }
 };
 const deleteContent = async (req, res) => {
+     //  #swagger.tags = ['Content']
     try {
 
         console.log("req.params._idreq.params._id", req.params._id);
@@ -111,6 +115,7 @@ const deleteContent = async (req, res) => {
 }
 
 const editContent = async (req, res) => {
+     //  #swagger.tags = ['Content']
     try {
 
         //1. only change data
@@ -200,6 +205,7 @@ const editContent = async (req, res) => {
 }
 
 const searchbyname = async (req, res) => {
+     //  #swagger.tags = ['Content']
 
     try {
 

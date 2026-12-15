@@ -8,6 +8,7 @@ const createPdff = require("../service/makePdf");
 
 
 const register = async (req, res) => {
+    //  #swagger.tags = ['User']
     try {
         console.log(req.body);
 
@@ -60,6 +61,7 @@ const register = async (req, res) => {
 }
 
 const generateToken = async (_id) => {
+    //  #swagger.tags = ['User']
     try {
         const user = await Users.findById(_id)
         console.log("user", user);
@@ -94,6 +96,7 @@ const generateToken = async (_id) => {
 }
 
 const login = async (req, res) => {
+    //  #swagger.tags = ['User']
     try {
 
         const { email, password } = req.body
@@ -167,6 +170,7 @@ const login = async (req, res) => {
 }
 
 const generateNewTokens = async (req, res) => {
+    //  #swagger.tags = ['User']
     try {
 
         const token = req.cookies.refreshToken || req.headers.authorization?.replace("Bearer", "")
@@ -209,6 +213,7 @@ const generateNewTokens = async (req, res) => {
 }
 
 const logout = async (req, res) => {
+    //  #swagger.tags = ['User']
     try {
         const { _id } = req.body
         console.log("_id", _id);
@@ -249,6 +254,7 @@ const logout = async (req, res) => {
 }
 
 const forgotPassword = async (req, res) => {
+    //  #swagger.tags = ['User']
     try {
 
         const { email, number, name } = req.body
@@ -313,6 +319,7 @@ const forgotPassword = async (req, res) => {
 }
 
 const verifyOtp = async (req, res) => {
+    //  #swagger.tags = ['User']
     try {
         const { otp, email } = req.body
         console.log("otp", otp);
@@ -351,6 +358,7 @@ const verifyOtp = async (req, res) => {
 }
 
 const changePassword = async (req, res) => {
+    //  #swagger.tags = ['User']
     try {
         const { password, confirm_passord, email } = req.body
         console.log("password,confirm_passord", password, confirm_passord);
@@ -400,6 +408,7 @@ const changePassword = async (req, res) => {
 }
 
 const verifyUser = async (req, res) => {
+    //  #swagger.tags = ['User']
     try {
 
         const accessTokenCookie = req.cookies.accessToken || req.headers.authorization?.replace("Bearer", "")
@@ -446,6 +455,7 @@ const verifyUser = async (req, res) => {
 }
 
 const testPdf= async (req, res) =>{
+    //  #swagger.tags = ['User']
     try {
         await createPdff()
     } catch (error) {

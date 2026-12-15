@@ -4,6 +4,7 @@ const fs = require("fs")
 
 
 const getCategory = async (req, res) => {
+    //  #swagger.tags = ['Category']
     const CategoryData = await Categories.findById(req.params._id)
 
     try {
@@ -31,6 +32,7 @@ const getCategory = async (req, res) => {
 }
 
 const getAllCategories = async (req, res) => {
+    //  #swagger.tags = ['Category']
     const CategoryData = await Categories.find()
 
     // console.log("useruserrrrrrrrr", req.user);
@@ -61,62 +63,87 @@ const getAllCategories = async (req, res) => {
 }
 
 const addCategories = async (req, res) => {
-    // console.log(req.body);
-    // console.log("Controller", req?.files);
+    //  #swagger.tags = ['Category']
 
-    // let allFiles = []
+/*
+    #swagger.consumes = ['multipart/form-data']
+    #swagger.parameters['category_img'] = {
+        in: 'formData',
+        type: 'file',
+        description: 'Category Image',
+    }
+    #swagger.parameters['name'] = {
+        in: 'formData',
+        type: 'string',
+        description: 'Category Name',
+    }
+    #swagger.parameters['description'] = {
+        in: 'formData',
+        type: 'string',
+        description: 'Category description',
+    }
+}*/
 
-    // req?.files?.map((v) => {
-    //     allFiles?.push(v.path)
-    // })
 
-    // let obj = {}
+// ************************************************************
 
-    const { public_id, url } = await uploadImg(req?.file?.path)
+// console.log(req.body);
+// console.log("Controller", req?.files);
 
-    //     if(req?.body?.category_id !== 'null'){
-    //         obj ={...req?.body, category_img: allFiles, parent_category_id:req?.body?.category_id }
-    //     }else{
-    //         obj = { ...req?.body, category_img: allFiles}
+// let allFiles = []
 
-    //     }
+// req?.files?.map((v) => {
+//     allFiles?.push(v.path)
+// })
 
-    //      console.log("objobjobjobjobj",obj)
-    // // ..............
-    const AddCategory = await Categories?.create({
-        ...req?.body,
-        category_img: {
-            public_id,
-            url
-        }
-    });
+// let obj = {}
 
-    await fs.unlinkSync(req?.file?.path)
+const { public_id, url } = await uploadImg(req?.file?.path)
 
-    try {
-        if (!AddCategory) {
-            return res.status(400).json({
-                success: false,
-                data: null,
-                message: "Category not added"
-            })
-        }
-        res.status(200).json({
-            success: true,
-            data: AddCategory,
-            message: "Category added"
-        })
+//     if(req?.body?.category_id !== 'null'){
+//         obj ={...req?.body, category_img: allFiles, parent_category_id:req?.body?.category_id }
+//     }else{
+//         obj = { ...req?.body, category_img: allFiles}
 
-    } catch (error) {
-        res.status(500).json({
+//     }
+
+//      console.log("objobjobjobjobj",obj)
+// // ..............
+const AddCategory = await Categories?.create({
+    ...req?.body,
+    category_img: {
+        public_id,
+        url
+    }
+});
+
+await fs.unlinkSync(req?.file?.path)
+
+try {
+    if (!AddCategory) {
+        return res.status(400).json({
             success: false,
             data: null,
-            message: "Internal server error" + error.message
+            message: "Category not added"
         })
     }
+    res.status(200).json({
+        success: true,
+        data: AddCategory,
+        message: "Category added"
+    })
+
+} catch (error) {
+    res.status(500).json({
+        success: false,
+        data: null,
+        message: "Internal server error" + error.message
+    })
+}
 }
 
 const deleteCategories = async (req, res) => {
+    //  #swagger.tags = ['Category']
     try {
 
         console.log("req.params._idreq.params._id", req.params._id);
@@ -151,6 +178,7 @@ const deleteCategories = async (req, res) => {
 
 
 const editCategories = async (req, res) => {
+    //  #swagger.tags = ['Category']
     try {
 
         console.log("req?.file", req?.file);
@@ -162,7 +190,7 @@ const editCategories = async (req, res) => {
         }
 
         console.log("okk");
-        
+
 
         if (req?.file) {
 
@@ -235,7 +263,7 @@ const editCategories = async (req, res) => {
 }
 
 const searchbyname = async (req, res) => {
-
+    //  #swagger.tags = ['Category']
     try {
 
         const CategoryData = await Categories.aggregate(

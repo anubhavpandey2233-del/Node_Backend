@@ -3,6 +3,7 @@ const mongoose = require('mongoose');
 const Carts = require('../model/cart.model')
 
 const addCart = async (req, res) => {
+     //  #swagger.tags = ['Cart']
     try {
 
         console.log("req.body", req.body);
@@ -55,6 +56,7 @@ const addCart = async (req, res) => {
 
 
 const getAllCart = async (req, res) => {
+     //  #swagger.tags = ['Cart']
     const cartData = await Carts.find()
 
     try {
@@ -81,8 +83,8 @@ const getAllCart = async (req, res) => {
     }
 }
 
-
 const getLoginUserCart = async (req, res) => {
+     //  #swagger.tags = ['Cart']
     const userCart = await Carts.findOne({
         user_id: new mongoose.Types.ObjectId(req?.body?.user_id)
     })
@@ -119,9 +121,8 @@ const getLoginUserCart = async (req, res) => {
     }
 }
 
-
-
 const deleteCart = async (req, res) => {
+     //  #swagger.tags = ['Cart']
     try {
 
         console.log("req.params._idreq.params._id", req.params._id);

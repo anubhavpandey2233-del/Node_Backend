@@ -12,6 +12,10 @@ const session = require("express-session");
 const googleAuthProvider = require("./service/googleProvider");
 const facebookAuthProvider = require('./service/facebookAuthProvider');
 const socketIOConnect = require("./service/socketIO");
+const swaggerUi = require('swagger-ui-express');
+const swaggerDocument = require('./swagger-output.json');
+
+
 
 const app = express()
 app.use(cookieParser())
@@ -40,6 +44,8 @@ app.use(cors({
   credentials: true
 }))
 app.use("/api/v1", router)
+
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 
 
