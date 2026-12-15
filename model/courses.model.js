@@ -1,51 +1,43 @@
-const mongoose = require('mongoose');
 
-const coursesSchema = new mongoose.Schema(
-    {
-        category_id: {
-            type: mongoose.Schema.Types.ObjectId,
-            ref: "Categories",
-            required: true
-        },
-      
-        name: {
-            type: String,
-            required: true,
-            trim: true,
+const Joi = require("joi")
 
-        },
-        description: {
-            type: String,
-            trim: true,
-        },
-        fees: {
-            type: Number,
-            required: true,
-            trim: true
-        },
-        level:{
-            type: String,
-            trim: true,
-        },
-        language:{
-            type: String,
-            trim: true,
-        },
-        course_img: {
-            type: Array,
-            trim: true,
-        },
-        isActive: {
-            type: Boolean
-        },
+const addCourseSchema = {
+    body: Joi.object().keys({
+        category_id: Joi.string().length(24).required(),
+        name: Joi.string().min(3).max(50).trim().required(),
+        description: Joi.string().trim().optional(),
+        fees: Joi.number().required(),
+        level: Joi.string().trim().optional(),
+        language: Joi.string().trim().optional(),
+        course_img: Joi.array().optional(),
+        isActive: Joi.boolean().optional()
+    })
+}
 
-    },
-    {
-        timestamps: true,
-        versionKey: false
-    }
-);
+const updateCourseSchema = {
+    body: Joi.object().keys({
+        category_id: Joi.string().length(24).optional(),
+        name: Joi.string().min(3).max(50).trim().optional(),
+        description: Joi.string().trim().optional(),
+        fees: Joi.number().optional(),
+        level: Joi.string().trim().optional(),
+        language: Joi.string().trim().optional(),
+        course_img: Joi.array().optional(),
+        isActive: Joi.boolean().optional()
+    }),
+    params: Joi.object().keys({
+        _id: Joi.string().length(24).required()
+    })
+}
 
-const Courses = mongoose.model('Courses', coursesSchema);
+const deleteCourseSchema = {
+    params: Joi.object().keys({
+        _id: Joi.string().length(24).required()
+    })
+}
 
-module.exports = Courses
+module.exports = {
+    addCourseSchema,
+    updateCourseSchema,
+    deleteCourseSchema
+}
