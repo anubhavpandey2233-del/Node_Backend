@@ -6,7 +6,7 @@ const doc = {
         title: 'LMS APIs',              // by default: 'REST API'
         description: ''         // by default: ''
     },
-    host: 'localhost:4000',                 // by default: 'localhost:3000'
+    host: 'node-backend-wheat.vercel.app',                 // by default: 'localhost:3000'
     basePath: '/api/v1',             // by default: '/'
     schemes: [],              // by default: ['http']
     consumes: [],             // by default: ['application/json']
