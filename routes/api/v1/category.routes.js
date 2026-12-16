@@ -12,7 +12,7 @@ router.use(express.json())
 router.get('/getCategory/:_id', getCategory)
 
 router.get('/getAllCategory', 
-    // auth(['user', 'admin', 'teacher']), 
+    auth(['user', 'admin', 'teacher']), 
     getAllCategories)
 
 router.post('/postCategory',
