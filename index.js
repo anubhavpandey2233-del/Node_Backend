@@ -40,7 +40,7 @@ googleAuthProvider();
 facebookAuthProvider();
 
 app.use(cors({
-  origin: '*',
+  origin: 'https://node-backend-8yihquiya-lms-team6.vercel.app',
   credentials: true
 }))
 app.use("/api/v1", router)
