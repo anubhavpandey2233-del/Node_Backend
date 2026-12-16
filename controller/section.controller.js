@@ -31,17 +31,17 @@ const getAllSection = async (req, res) => {
 const addSection = async (req, res) => {
     //  #swagger.tags = ['Section']
 
-   /*  #swagger.parameters['body'] = {
-            in: 'body',
-            description: 'Some description...',
-            schema: {
-                $category_id:'',
-                $course_id:'',
-                $name: '',
-               
-                description: ''
-            }
-    } */
+    /*  #swagger.parameters['body'] = {
+             in: 'body',
+             description: 'Some description...',
+             schema: {
+                 $category_id:'',
+                 $course_id:'',
+                 $name: '',
+                
+                 description: ''
+             }
+     } */
 
 
 
@@ -107,6 +107,19 @@ const deleteSection = async (req, res) => {
 
 const editSection = async (req, res) => {
     //  #swagger.tags = ['Section']
+
+    /*  #swagger.parameters['body'] = {
+            in: 'body',
+            description: 'Some description...',
+            schema: {
+                $category_id:'',
+                $course_id:'',
+                $name: '',
+               
+                description: ''
+            }
+    } */
+
     try {
 
         console.log("Section updated files....", req.files);

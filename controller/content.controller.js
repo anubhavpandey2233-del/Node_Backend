@@ -2,7 +2,7 @@ const Content = require('../model/content.model')
 const fs = require('fs');
 
 const getAllContent = async (req, res) => {
-      //  #swagger.tags = ['Content']
+    //  #swagger.tags = ['Content']
     const contentData = await Content.find()
 
     try {
@@ -29,7 +29,7 @@ const getAllContent = async (req, res) => {
 }
 
 const getContent = async (req, res) => {
-     //  #swagger.tags = ['Content']
+    //  #swagger.tags = ['Content']
     const contentData = await Content.findById(req.params._id)
 
     try {
@@ -57,7 +57,60 @@ const getContent = async (req, res) => {
 }
 
 const addContent = async (req, res) => {
-     //  #swagger.tags = ['Content']
+    //  #swagger.tags = ['Content']
+
+    /*
+      #swagger.consumes = ['multipart/form-data']  
+      #swagger.parameters['category_id'] = {
+          in: 'formData',
+          type: 'string',
+          description: 'Enter Category ID',
+  } #swagger.parameters['course_id'] = {
+          in: 'formData',
+          type: 'string',
+          description: 'Enter Course ID',
+  } 
+
+   #swagger.parameters['section_id'] = {
+          in: 'formData',
+          type: 'string',
+          description: 'Enter Section ID',
+  } 
+
+   #swagger.parameters['type'] = {
+          in: 'formData',
+          type: 'string',
+          description: 'Enter Type',
+  } 
+        
+  #swagger.parameters['name'] = {
+          in: 'formData',
+          type: 'string',
+          description: 'Enter name',
+  } 
+           #swagger.parameters['order'] = {
+          in: 'formData',
+          type: 'number',
+          description: 'Enter order',
+  } 
+  
+
+      #swagger.parameters['description'] = {
+          in: 'formData',
+          type: 'string',
+          description: 'Enter description',
+  } 
+
+      #swagger.parameters['content_file'] = {
+          in: 'formData',
+          type: 'file',
+          description: 'Enter file',
+  } 
+    
+  */
+
+
+
     try {
         console.log("contentData body:", req.body);
         console.log("contentData file:", req.file);
@@ -84,7 +137,7 @@ const addContent = async (req, res) => {
     }
 };
 const deleteContent = async (req, res) => {
-     //  #swagger.tags = ['Content']
+    //  #swagger.tags = ['Content']
     try {
 
         console.log("req.params._idreq.params._id", req.params._id);
@@ -115,7 +168,7 @@ const deleteContent = async (req, res) => {
 }
 
 const editContent = async (req, res) => {
-     //  #swagger.tags = ['Content']
+    //  #swagger.tags = ['Content']
     try {
 
         //1. only change data
@@ -150,7 +203,7 @@ const editContent = async (req, res) => {
 
             const EditContent = await Content.findByIdAndUpdate(
                 req.params._id,
-                { ...req.body,content_file:contentFile },
+                { ...req.body, content_file: contentFile },
                 { new: true }
             )
 
@@ -205,9 +258,9 @@ const editContent = async (req, res) => {
 }
 
 const searchbyname = async (req, res) => {
-     //  #swagger.tags = ['Content']
+    //  #swagger.tags = ['Content']
 
-    
+
 
 
     try {
