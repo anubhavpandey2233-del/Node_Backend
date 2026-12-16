@@ -4,16 +4,16 @@ require('dotenv').config()
 const cookieParser = require('cookie-parser')
 
 const express = require("express")
-const router = require("./routes/api/v1")
-const mongoDBConnect = require('./db/mongodb')
+const router = require("../routes/api/v1/index")
+const mongoDBConnect = require('../db/mongodb')
 const cors = require('cors')
 const passport = require('passport');
 const session = require("express-session");
-const googleAuthProvider = require("./service/googleProvider");
-const facebookAuthProvider = require('./service/facebookAuthProvider');
-const socketIOConnect = require("./service/socketIO");
+const googleAuthProvider = require("../service/googleProvider");
+const facebookAuthProvider = require('../service/facebookAuthProvider');
+const socketIOConnect = require("../service/socketIO");
 const swaggerUi = require('swagger-ui-express');
-const swaggerDocument = require('./swagger-output.json');
+const swaggerDocument = require('../swagger-output.json');
 
 
 
@@ -51,11 +51,20 @@ app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 mongoDBConnect();
 
+app.get("/",(req,res)=>{
+    return res.status(200).json({
+      success:"true",
+      data:null,
+      message:"Welcome to LMS backend"
+    })
+})
+
 
 app.listen(process.env.PORT, () => {
   console.log(`Server is running on port ${process.env.PORT}`)
 })
 
 
+module.exports=app
 
 
