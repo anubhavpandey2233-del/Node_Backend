@@ -179,6 +179,29 @@ const deleteCategories = async (req, res) => {
 
 const editCategories = async (req, res) => {
     //  #swagger.tags = ['Category']
+
+
+        /*
+        #swagger.consumes = ['multipart/form-data']  
+        #swagger.parameters['category_img'] = {
+            in: 'formData',
+            type: 'file',
+            description: 'Category Image',
+    }
+            #swagger.parameters['name'] = {
+            in: 'formData',
+            type: 'string',
+            description: 'Category Name',
+    }
+
+    #swagger.parameters['description'] = {
+            in: 'formData',
+            type: 'string',
+            description: 'Category description',
+    }
+    */
+
+
     try {
 
         console.log("req?.file", req?.file);

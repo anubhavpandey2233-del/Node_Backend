@@ -128,12 +128,33 @@
           "Category"
         ],
         "description": "",
+        "consumes": [
+          "multipart/form-data"
+        ],
         "parameters": [
           {
             "name": "_id",
             "in": "path",
             "required": true,
             "type": "string"
+          },
+          {
+            "name": "category_img",
+            "in": "formData",
+            "type": "file",
+            "description": "Category Image"
+          },
+          {
+            "name": "name",
+            "in": "formData",
+            "type": "string",
+            "description": "Category Name"
+          },
+          {
+            "name": "description",
+            "in": "formData",
+            "type": "string",
+            "description": "Category description"
           }
         ],
         "responses": {
