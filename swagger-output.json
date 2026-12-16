@@ -422,6 +422,39 @@
           "Section"
         ],
         "description": "",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "description": "Some description...",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "category_id": {
+                  "type": "string",
+                  "example": ""
+                },
+                "course_id": {
+                  "type": "string",
+                  "example": ""
+                },
+                "name": {
+                  "type": "string",
+                  "example": ""
+                },
+                "description": {
+                  "type": "string",
+                  "example": ""
+                }
+              },
+              "required": [
+                "category_id",
+                "course_id",
+                "name"
+              ]
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "OK"

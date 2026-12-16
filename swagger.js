@@ -13,37 +13,30 @@ const doc = {
     produces: [],             // by default: ['application/json']
     tags: [                   // by default: empty Array
         {
-
             name: 'Category',             // Tag name
             description: ''       // Tag description
         },
         {
-
             name: 'Course',             // Tag name
             description: ''       // Tag description
         },
         {
-
             name: 'Section',             // Tag name
             description: ''       // Tag description
         },
         {
-
             name: 'Content',             // Tag name
             description: ''       // Tag description
         },
         {
-
             name: 'User',             // Tag name
             description: ''       // Tag description
         },
         {
-
             name: 'Cart',             // Tag name
             description: ''       // Tag description
         },
         {
-
             name: 'Reviews',             // Tag name
             description: ''       // Tag description
         },

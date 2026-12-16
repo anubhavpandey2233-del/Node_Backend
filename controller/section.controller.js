@@ -2,7 +2,7 @@ const Courses = require('../model/courses.model')
 const Section = require('../model/section.model')
 
 const getAllSection = async (req, res) => {
-     //  #swagger.tags = ['Section']
+    //  #swagger.tags = ['Section']
     const sectionData = await Section.find()
 
     try {
@@ -29,7 +29,23 @@ const getAllSection = async (req, res) => {
 }
 
 const addSection = async (req, res) => {
-      //  #swagger.tags = ['Section']
+    //  #swagger.tags = ['Section']
+
+   /*  #swagger.parameters['body'] = {
+            in: 'body',
+            description: 'Some description...',
+            schema: {
+                $category_id:'',
+                $course_id:'',
+                $name: '',
+               
+                description: ''
+            }
+    } */
+
+
+
+
     try {
         // console.log("Course body:", req.body);
         // console.log("Course files:", req.files);
@@ -59,7 +75,7 @@ const addSection = async (req, res) => {
     }
 };
 const deleteSection = async (req, res) => {
-      //  #swagger.tags = ['Section']
+    //  #swagger.tags = ['Section']
     try {
 
         console.log("req.params._idreq.params._id", req.params._id);
@@ -90,7 +106,7 @@ const deleteSection = async (req, res) => {
 }
 
 const editSection = async (req, res) => {
-      //  #swagger.tags = ['Section']
+    //  #swagger.tags = ['Section']
     try {
 
         console.log("Section updated files....", req.files);
@@ -124,7 +140,7 @@ const editSection = async (req, res) => {
 }
 
 const searchbyname = async (req, res) => {
-      //  #swagger.tags = ['Section']
+    //  #swagger.tags = ['Section']
 
     try {
 
@@ -164,12 +180,12 @@ const searchbyname = async (req, res) => {
 }
 
 const getCatToCourse = async (req, res) => {
-      //  #swagger.tags = ['Section']
+    //  #swagger.tags = ['Section']
     const catToCouData = await Courses.find({ category_id: req.params._id })
-    console.log("req.params._id Section",req.params._id);
-    
-    console.log("catToCouDatacatToCouDatacatToCouData",catToCouData);
-    
+    console.log("req.params._id Section", req.params._id);
+
+    console.log("catToCouDatacatToCouDatacatToCouData", catToCouData);
+
     try {
         if (!catToCouData) {
             return res.status(400).json({
