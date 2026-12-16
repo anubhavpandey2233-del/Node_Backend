@@ -677,12 +677,63 @@
           "Content"
         ],
         "description": "",
+        "consumes": [
+          "multipart/form-data"
+        ],
         "parameters": [
           {
             "name": "_id",
             "in": "path",
             "required": true,
             "type": "string"
+          },
+          {
+            "name": "category_id",
+            "in": "formData",
+            "type": "string",
+            "description": "Enter Category ID"
+          },
+          {
+            "name": "course_id",
+            "in": "formData",
+            "type": "string",
+            "description": "Enter Course ID"
+          },
+          {
+            "name": "section_id",
+            "in": "formData",
+            "type": "string",
+            "description": "Enter Section ID"
+          },
+          {
+            "name": "type",
+            "in": "formData",
+            "type": "string",
+            "description": "Enter Type"
+          },
+          {
+            "name": "name",
+            "in": "formData",
+            "type": "string",
+            "description": "Enter name"
+          },
+          {
+            "name": "order",
+            "in": "formData",
+            "type": "number",
+            "description": "Enter order"
+          },
+          {
+            "name": "description",
+            "in": "formData",
+            "type": "string",
+            "description": "Enter description"
+          },
+          {
+            "name": "content_file",
+            "in": "formData",
+            "type": "file",
+            "description": "Enter file"
           }
         ],
         "responses": {

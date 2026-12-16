@@ -169,6 +169,56 @@ const deleteContent = async (req, res) => {
 
 const editContent = async (req, res) => {
     //  #swagger.tags = ['Content']
+
+/*
+    #swagger.consumes = ['multipart/form-data']
+    #swagger.parameters['category_id'] = {
+        in: 'formData',
+        type: 'string',
+        description: 'Enter Category ID',
+    } #swagger.parameters['course_id'] = {
+        in: 'formData',
+        type: 'string',
+        description: 'Enter Course ID',
+    }
+
+    #swagger.parameters['section_id'] = {
+        in: 'formData',
+        type: 'string',
+        description: 'Enter Section ID',
+    }
+
+    #swagger.parameters['type'] = {
+        in: 'formData',
+        type: 'string',
+        description: 'Enter Type',
+    }
+
+    #swagger.parameters['name'] = {
+        in: 'formData',
+        type: 'string',
+        description: 'Enter name',
+    }
+    #swagger.parameters['order'] = {
+        in: 'formData',
+        type: 'number',
+        description: 'Enter order',
+    }
+    #swagger.parameters['description'] = {
+        in: 'formData',
+        type: 'string',
+        description: 'Enter description',
+    }
+
+    #swagger.parameters['content_file'] = {
+        in: 'formData',
+        type: 'file',
+        description: 'Enter file',
+    }
+
+        */
+
+
     try {
 
         //1. only change data
@@ -211,13 +261,13 @@ const editContent = async (req, res) => {
                 return res.status(400).json({
                     success: false,
                     data: null,
-                    message: "Course not updated"
+                    message: "Content not updated"
                 })
             }
             res.status(200).json({
                 success: true,
                 data: EditContent,
-                message: "Course updated"
+                message: "Content updated"
             })
 
 
