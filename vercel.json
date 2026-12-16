@@ -4,8 +4,8 @@
         {
             "src": "index.js",
             "use": "@vercel/node",
-            "config": {
-                "includeFiles": ["./dist/**", "./node_modules/swagger-ui-dist/**"]
+            "config":{
+                "includeFiles":["./dist/**","./node_modules/swagger-ui-dist/**"]
             }
         }
     ],
