@@ -30,6 +30,7 @@ router.put(
     editCategories
 )
 
+
 router.delete(
     '/deleteCategory/:_id',
     validate(deletCategorySchema),
