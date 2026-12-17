@@ -212,6 +212,7 @@ const generateNewTokens = async (req, res) => {
     }
 }
 
+
 const logout = async (req, res) => {
     //  #swagger.tags = ['User']
     try {
