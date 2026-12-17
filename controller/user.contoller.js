@@ -358,6 +358,7 @@ const verifyOtp = async (req, res) => {
     }
 }
 
+
 const changePassword = async (req, res) => {
     //  #swagger.tags = ['User']
     try {
