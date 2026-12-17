@@ -40,7 +40,8 @@ googleAuthProvider();
 facebookAuthProvider();
 
 app.use(cors({
-  origin: 'https://node-backend-8yihquiya-lms-team6.vercel.app',
+  origin: 'http://127.0.0.1:5500',
+  // origin: 'https://node-backend-8yihquiya-lms-team6.vercel.app',
   credentials: true
 }))
 app.use("/api/v1", router)
@@ -48,24 +49,24 @@ app.use("/api/v1", router)
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 
- 
+
 
 mongoDBConnect();
 
-app.get("/",(req,res)=>{
-    return res.status(200).json({
-      success:"true",
-      data:null,
-      message:"Welcome to LMS backend"
-    })
+app.get("/", (req, res) => {
+  return res.status(200).json({
+    success: "true",
+    data: null,
+    message: "Welcome to LMS backend"
+  })
 })
 
 
-// app.listen(process.env.PORT, () => {
-//   console.log(`Server is running on port ${process.env.PORT}`)
-// })
+app.listen(process.env.PORT, () => {
+  console.log(`Server is running on port ${process.env.PORT}`)
+})
 
 
-module.exports=app
+module.exports = app
 
 

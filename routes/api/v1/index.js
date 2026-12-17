@@ -8,6 +8,7 @@ const contentRoute=require("./content.routes")
 const cartRoute=require("./cart.routes")
 const userRoute=require("./user.routes")
 const reviewsRoute=require("./review.routes")
+const paymentRoute=require("./payment.routes")
 
 router.use("/category",categoryRoute)
 router.use("/course",courseRoute)
@@ -16,5 +17,6 @@ router.use("/content",contentRoute)
 router.use("/cart",cartRoute)
 router.use("/user",userRoute)
 router.use("/review",reviewsRoute)
+router.use("/payment",paymentRoute)
 
 module.exports=router
