@@ -1,4 +1,4 @@
-// const pdfmake = require("pdfmake")
+const pdfmake = require("pdfmake")
 
 
 const createPdff = async () => {
@@ -14,7 +14,7 @@ const createPdff = async () => {
             }
         });
 
-        
+
         const docDefinition = {
             pageSize: 'A4',
             pageMargins: [40, 50, 40, 50],
@@ -212,7 +212,7 @@ const createPdff = async () => {
                 }
             ],
 
-            
+
             styles: {
                 headerTitle: {
                     fontSize: 32,
@@ -281,14 +281,14 @@ const createPdff = async () => {
             }
         };
 
-       
+
         await pdfmake.createPdf(docDefinition)
             .write('document.pdf')
             .catch(console.error);
 
 
-            console.log("PDF created");
-            
+        console.log("PDF created");
+
     } catch (error) {
         console.log("error in generate pdf", error);
 
