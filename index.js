@@ -40,7 +40,8 @@ googleAuthProvider();
 facebookAuthProvider();
 
 app.use(cors({
-  origin: 'http://127.0.0.1:5500',
+  // origin: 'http://127.0.0.1:5500',
+  origin: 'http://localhost:5173',
   // origin: 'https://node-backend-8yihquiya-lms-team6.vercel.app',
   credentials: true
 }))

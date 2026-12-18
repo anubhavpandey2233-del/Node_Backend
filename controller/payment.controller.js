@@ -11,7 +11,7 @@ const razorpay = new Razorpay({
 const createOrder = async (req, res) => {
     try {
         const { amount, currency, user_id } = req.body;
-
+        
         const options = {
             amount: amount * 100, // Convert amount to paise
             currency,

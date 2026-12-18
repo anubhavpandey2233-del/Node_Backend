@@ -2,37 +2,36 @@ const Courses = require('../model/courses.model')
 const fs = require('fs');
 
 const getAllCourses = async (req, res) => {
-     //  #swagger.tags = ['Course']
-    const courseData = await Courses.find()
+    // #swagger.tags = ['Course']
 
     try {
-        if (!courseData) {
-            return res.status(400).json({
-                success: false,
-                data: [],
-                message: "Courses not found"
-            })
-        } else {
-            return res.status(200).json({
-                success: true,
-                data: courseData,
-                message: "Courses Found"
-            })
-        }
+        const courseData = await Courses.find();
+
+        return res.status(200).json({
+            success: true,
+            data: courseData,
+            message: "Courses Found"
+              
+        });
+
     } catch (error) {
+        console.log("Get All Courses Error:", error);
+
         return res.status(500).json({
             success: false,
             data: [],
-            message: "Internal server error" + error.message
-        })
+            message: "Internal server error: " + error.message
+        });
     }
-}
+};
+
 
 const getCourse = async (req, res) => {
      //  #swagger.tags = ['Course']
-    const CourseData = await Courses.findById(req.params._id)
+   
 
     try {
+         const CourseData = await Courses.findById(req.params._id)
         if (!CourseData) {
             return res.status(400).json({
                 success: false,
