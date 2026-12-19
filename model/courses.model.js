@@ -7,7 +7,10 @@ const coursesSchema = new mongoose.Schema(
             ref: "Categories",
             required: true
         },
-      
+        company_id: {
+            type: mongoose.Types.ObjectId,
+            ref: "Company",
+        },
         name: {
             type: String,
             required: true,
@@ -23,11 +26,11 @@ const coursesSchema = new mongoose.Schema(
             required: true,
             trim: true
         },
-        level:{
+        level: {
             type: String,
             trim: true,
         },
-        language:{
+        language: {
             type: String,
             trim: true,
         },

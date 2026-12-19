@@ -1,5 +1,5 @@
 const express = require("express")
-const { getAllCourses, addCourses, deleteCourse, editCourse, getCourse, searchbyname } = require("../../../controller/courses.controller")
+const { getAllCourses, addCourses, deleteCourse, editCourse, getCourse, searchbyname, search } = require("../../../controller/courses.controller")
 const router = express.Router()
 const upload = require("../../../middleware/upload")
 const validate = require("../../../middleware/validate")
@@ -13,6 +13,8 @@ router.get('/getCourse/:_id', getCourse)
 router.get('/getAllCourse', getAllCourses)
 
 router.get('/getCourseByName/:name', searchbyname)
+
+router.get('/search', search)
 
 router.post('/postCourse',
     validate(addCourseSchema),
@@ -33,4 +35,7 @@ router.delete(
     auth(['user', 'admin', 'teacher']),
     deleteCourse
 )
+
+
+
 module.exports = router
