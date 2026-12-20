@@ -343,7 +343,7 @@ const verifyOtp = async (req, res) => {
 
         console.log("All okk");
 
-        return res.status(500).json({
+        return res.status(200).json({
             success: true,
             data: user,
             message: "Correct OTP"

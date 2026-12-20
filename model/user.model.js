@@ -15,6 +15,7 @@ const userSchema = new mongoose.Schema(
             type: String,
             trim: true,
         },
+    
         social_id: {
             type: String
         },
@@ -24,7 +25,6 @@ const userSchema = new mongoose.Schema(
         },
         otp: {
             type: Number,
-            trim: true,
         },
         role: {
             type: String,
