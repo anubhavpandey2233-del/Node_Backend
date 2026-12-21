@@ -150,7 +150,7 @@ const login = async (req, res) => {
         return res
             .cookie("accessToken", accessToken, { secure: true, httpOnly: true, maxAge: 60 * 60 * 1000 })
             .cookie("refreshToken", refreshToken, { secure: true, httpOnly: true, maxAge: 24 * 60 * 60 * 1000 })
-            .status(400).
+            .status(200).
             json({
                 success: true,
                 data: userDetail,
