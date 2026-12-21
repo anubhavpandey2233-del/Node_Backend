@@ -14,7 +14,7 @@ router.post('/verifyOtp', verifyOtp)
 
 router.post('/changePassword', changePassword)
 router.post('/verifyUser', verifyUser)
-
+    
 
 // ----------------Test pdf-----------------------
 

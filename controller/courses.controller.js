@@ -89,6 +89,7 @@ const addCourses = async (req, res) => {
         });
     }
 };
+
 const deleteCourse = async (req, res) => {
     //  #swagger.tags = ['Course']
     try {
@@ -252,7 +253,6 @@ const searchbyname = async (req, res) => {
         })
     }
 }
-
 
 const search = async (req, res) => {
     try {

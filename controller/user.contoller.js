@@ -36,13 +36,13 @@ const register = async (req, res) => {
 
         const userData = await Users.create({ ...req.body, password: hashPassword, otp: otp, number: number })
 
-        // await nodeMailer(process.env.APP_GMAIL, email, "Registraion Verification", `Your otp is:${otp}`)
+        await nodeMailer(process.env.APP_GMAIL, email, "Registraion Verification", `Your otp is:${otp}`)
 
         const uData = await Users.find({ email }).select("-password -isVerified")
 
 
 
-        await twilloMailer(number, `Your otp is:${otp}`)
+        // await twilloMailer(number, `Your otp is:${otp}`)
 
         return res.status(200).json({
             success: true,
@@ -115,7 +115,7 @@ const login = async (req, res) => {
             })
         }
 
-        if (userExists.isVerified === false) {
+        if (userExists.isVerified == false) {
             return res.status(400).json({
                 success: false,
                 data: null,
@@ -333,7 +333,7 @@ const verifyOtp = async (req, res) => {
 
         console.log("user otp", user);
 
-        if (otp !== user.otp) {
+        if (otp != user.otp) {
             return res.status(400).json({
                 success: false,
                 data: null,
