@@ -47,7 +47,7 @@ const register = async (req, res) => {
         return res.status(200).json({
             success: true,
             data: userData,
-            message: "User Created Successfully..."
+            message: "User Registered Successfully..."
         })
 
 
@@ -154,7 +154,7 @@ const login = async (req, res) => {
             json({
                 success: true,
                 data: userDetail,
-                message: "Access Token Added or login successfully.."
+                message: "Login successfully..."
             })
 
 
@@ -216,11 +216,23 @@ const generateNewTokens = async (req, res) => {
 const logout = async (req, res) => {
     //  #swagger.tags = ['User']
     try {
-        const { _id } = req.body
-        console.log("_id", _id);
+            console.log("okkkkkkkkk");
+            
+         const token = req.cookies.accessToken || req.headers.authorization?.replace("Bearer", "")
+
+       console.log("accessToken accessToken",token);
+       
+       
+       const decodeAccessToken = await jwt.verify(token, process.env.ACCESS_SECRET)
+
+       console.log("decodeAccessToken",decodeAccessToken);
+       
+
+        // const { _id } = req.body
+        // console.log("_id", _id);
 
         const user = await Users.findByIdAndUpdate(
-            _id,
+            decodeAccessToken._id,
             {
                 $unset: {
                     refreshToken: 1
@@ -232,7 +244,6 @@ const logout = async (req, res) => {
         )
 
         console.log("user", user);
-
 
         return res
             .clearCookie("accessToken")
