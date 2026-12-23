@@ -422,7 +422,7 @@ const changePassword = async (req, res) => {
 
 const verifyUser = async (req, res) => {
     //  #swagger.tags = ['User']
-    try {
+    try {   
 
         const accessTokenCookie = req.cookies.accessToken || req.headers.authorization?.replace("Bearer", "")
 
@@ -455,8 +455,6 @@ const verifyUser = async (req, res) => {
             data: user,
             message: "User verified"
         })
-
-
 
     } catch (error) {
         return res.status(500).json({
