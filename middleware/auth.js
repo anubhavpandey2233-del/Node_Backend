@@ -9,6 +9,7 @@ const auth = (roles) => async (req, res, next) => {
 
         next()
 
+        
         const token = req.cookies.accessToken || req.headers.authorization?.replace("Bearer", "")
 
         if (!token) {
