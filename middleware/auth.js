@@ -12,7 +12,7 @@ const auth = (roles) => async (req, res, next) => {
         const token = req.cookies.accessToken || req.headers.authorization?.replace("Bearer", "")
 
         if (!token) {
-            return res.status(400).json({
+            return res.status(401).json({
                 success: false,
                 data: null,
                 message: "Token not found"

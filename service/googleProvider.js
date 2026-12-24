@@ -3,6 +3,8 @@ const passport = require('passport');
 const Users = require('../model/user.model');
 
 
+// ------------------------------------Passport---------------------------------------
+
 const googleAuthProvider = async () => {
     try {
         // console.log("process.env.GOOGLE_CLIENT_ID", process.env.GOOGLE_CLIENT_ID, process.env.GOOGLE_CLIENT_SECRET);

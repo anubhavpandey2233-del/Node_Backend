@@ -193,8 +193,8 @@ const generateNewTokens = async (req, res) => {
 
 
         return res
-            .cookie("newAccessToken", accessToken, { secure: true, httpOnly: true, maxAge: 60 * 60 * 1000 })
-            .cookie("newRefreshToken", refreshToken, { secure: true, httpOnly: true, maxAge: 24 * 60 * 60 * 1000 })
+            .cookie("accessToken", accessToken, { secure: true, httpOnly: true, maxAge: 60 * 60 * 1000 })
+            .cookie("refreshToken", refreshToken, { secure: true, httpOnly: true, maxAge: 24 * 60 * 60 * 1000 })
             .status(200)
             .json({
                 success: true,
@@ -216,17 +216,17 @@ const generateNewTokens = async (req, res) => {
 const logout = async (req, res) => {
     //  #swagger.tags = ['User']
     try {
-            console.log("okkkkkkkkk");
-            
-         const token = req.cookies.accessToken || req.headers.authorization?.replace("Bearer", "")
+        console.log("okkkkkkkkk");
 
-       console.log("accessToken accessToken",token);
-       
-       
-       const decodeAccessToken = await jwt.verify(token, process.env.ACCESS_SECRET)
+        const token = req.cookies.accessToken || req.headers.authorization?.replace("Bearer", "")
 
-       console.log("decodeAccessToken",decodeAccessToken);
-       
+        console.log("accessToken accessToken", token);
+
+
+        const decodeAccessToken = await jwt.verify(token, process.env.ACCESS_SECRET)
+
+        console.log("decodeAccessToken", decodeAccessToken);
+
 
         // const { _id } = req.body
         // console.log("_id", _id);
@@ -422,9 +422,17 @@ const changePassword = async (req, res) => {
 
 const verifyUser = async (req, res) => {
     //  #swagger.tags = ['User']
-    try {   
+    try {
 
         const accessTokenCookie = req.cookies.accessToken || req.headers.authorization?.replace("Bearer", "")
+
+        if (!accessTokenCookie) {
+            return res.status(401).json({
+                success: false,
+                data: null,
+                message: "Token not found"
+            })
+        }
 
         console.log("accessTokenCookie", accessTokenCookie);
 
@@ -465,13 +473,13 @@ const verifyUser = async (req, res) => {
     }
 }
 
-const testPdf= async (req, res) =>{
+const testPdf = async (req, res) => {
     //  #swagger.tags = ['User']
     try {
         await createPdff()
     } catch (error) {
-            console.log(error);
-            
+        console.log(error);
+
     }
 }
 

@@ -14,7 +14,7 @@ router.post('/verifyOtp', verifyOtp)
 
 router.post('/changePassword', changePassword)
 router.post('/verifyUser', verifyUser)
-    
+
 
 // ----------------Test pdf-----------------------
 
@@ -39,15 +39,11 @@ router.get('/auth/google/callback',
 
         const userDetail = await Users.findOne({ email: req?.user?.email }).select("-isVerified -refreshToken")
 
-        return res
+        res
             .cookie("accessToken", accessToken, { secure: true, httpOnly: true, maxAge: 60 * 60 * 1000 })
             .cookie("refreshToken", refreshToken, { secure: true, httpOnly: true, maxAge: 24 * 60 * 60 * 1000 })
-            .status(400).
-            json({
-                success: true,
-                data: userDetail,
-                message: "logged with google successfully.."
-            })
+
+        res.redirect("http://localhost:5173")
     });
 
 
@@ -69,15 +65,11 @@ router.get('/auth/facebook/callback',
 
         const userDetail = await Users.findOne({ email: req?.user?.email }).select("-isVerified -refreshToken")
 
-        return res
+        res
             .cookie("accessToken", accessToken, { secure: true, httpOnly: true, maxAge: 60 * 60 * 1000 })
             .cookie("refreshToken", refreshToken, { secure: true, httpOnly: true, maxAge: 24 * 60 * 60 * 1000 })
-            .status(400).
-            json({
-                success: true,
-                data: userDetail,
-                message: "logged with facebook successfully.."
-            })
+
+        res.redirect("http://localhost:5173")
     });
 
 
