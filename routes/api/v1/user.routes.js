@@ -18,9 +18,11 @@ router.post('/verifyUser', verifyUser)
 
 // ----------------Test pdf-----------------------
 
+
 router.get('/testPdf', testPdf)
 
 // ----------------Continue With Google Routes-----------------------
+
 
 router.get('/auth/google',
     passport.authenticate('google', { scope: ['profile', 'email'] }));
