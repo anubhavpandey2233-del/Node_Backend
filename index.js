@@ -50,8 +50,6 @@ app.use("/api/v1", router)
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 
-
-
 mongoDBConnect();
 
 app.get("/", (req, res) => {
