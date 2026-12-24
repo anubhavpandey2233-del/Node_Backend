@@ -43,7 +43,7 @@ router.get('/auth/google/callback',
             .cookie("accessToken", accessToken, { secure: true, httpOnly: true, maxAge: 60 * 60 * 1000 })
             .cookie("refreshToken", refreshToken, { secure: true, httpOnly: true, maxAge: 24 * 60 * 60 * 1000 })
 
-        res.redirect("http://localhost:5173")
+        res.redirect("https://my-lms-project-seven.vercel.app")
     });
 
 
@@ -69,7 +69,7 @@ router.get('/auth/facebook/callback',
             .cookie("accessToken", accessToken, { secure: true, httpOnly: true, maxAge: 60 * 60 * 1000 })
             .cookie("refreshToken", refreshToken, { secure: true, httpOnly: true, maxAge: 24 * 60 * 60 * 1000 })
 
-        res.redirect("http://localhost:5173")
+        res.redirect("https://my-lms-project-seven.vercel.app")
     });
 
 
