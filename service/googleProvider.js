@@ -12,7 +12,7 @@ const googleAuthProvider = async () => {
         await passport.use(new GoogleStrategy({
             clientID: process.env.GOOGLE_CLIENT_ID,
             clientSecret: process.env.GOOGLE_CLIENT_SECRET,
-            callbackURL: "http://localhost:4000/api/v1/user/auth/google/callback"
+            callbackURL: "https://node-backend-wheat.vercel.app/api/v1/user/auth/google/callback"
         },
             async function (accessToken, refreshToken, profile, cb) {
                 console.log("profile", profile);
