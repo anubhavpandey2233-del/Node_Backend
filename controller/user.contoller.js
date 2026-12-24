@@ -148,8 +148,8 @@ const login = async (req, res) => {
 
 
         return res
-            .cookie("accessToken", accessToken, { secure: true, httpOnly: true, maxAge: 60 * 60 * 1000 })
-            .cookie("refreshToken", refreshToken, { secure: true, httpOnly: true, maxAge: 24 * 60 * 60 * 1000 })
+            .cookie("accessToken", accessToken, { secure: true, httpOnly: true, maxAge: 60 * 60 * 1000 ,sameSite: "None"})
+            .cookie("refreshToken", refreshToken, { secure: true, httpOnly: true, maxAge: 24 * 60 * 60 * 1000,sameSite: "None" })
             .status(200).
             json({
                 success: true,
@@ -193,8 +193,8 @@ const generateNewTokens = async (req, res) => {
 
 
         return res
-            .cookie("accessToken", accessToken, { secure: true, httpOnly: true, maxAge: 60 * 60 * 1000 })
-            .cookie("refreshToken", refreshToken, { secure: true, httpOnly: true, maxAge: 24 * 60 * 60 * 1000 })
+            .cookie("accessToken", accessToken, { secure: true, httpOnly: true, maxAge: 60 * 60 * 1000, sameSite: "None" })
+            .cookie("refreshToken", refreshToken, { secure: true, httpOnly: true, maxAge: 24 * 60 * 60 * 1000 ,sameSite: "None"})
             .status(200)
             .json({
                 success: true,

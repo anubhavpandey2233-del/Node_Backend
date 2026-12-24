@@ -68,8 +68,8 @@ router.get('/auth/facebook/callback',
         const userDetail = await Users.findOne({ email: req?.user?.email }).select("-isVerified -refreshToken")
 
         res
-            .cookie("accessToken", accessToken, { secure: true, httpOnly: true, maxAge: 60 * 60 * 1000 })
-            .cookie("refreshToken", refreshToken, { secure: true, httpOnly: true, maxAge: 24 * 60 * 60 * 1000 })
+            .cookie("accessToken", accessToken, { secure: true, httpOnly: true, maxAge: 60 * 60 * 1000,sameSite: "None" })
+            .cookie("refreshToken", refreshToken, { secure: true, httpOnly: true, maxAge: 24 * 60 * 60 * 1000,sameSite: "None" })
 
         res.redirect("https://my-lms-project-seven.vercel.app")
     });
