@@ -57,7 +57,7 @@ app.get("/", (req, res) => {
     success: "true",
     data: null,
     message: "Welcome to LMS backend"
-  })
+  }) 
 })
 
 
