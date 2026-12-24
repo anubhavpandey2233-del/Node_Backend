@@ -28,7 +28,6 @@ const googleAuthProvider = async () => {
                         isVerified: true
                     })
                     return cb(null, user);
-
                 }
                 return cb(null, user);
 
