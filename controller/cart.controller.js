@@ -122,54 +122,58 @@ const getLoginUserCart = async (req, res) => {
 }
 
 const deleteCart = async (req, res) => {
-     //  #swagger.tags = ['Cart']
     try {
+        const { _id } = req.params;
+        const { user_id } = req.body;
 
-        console.log("req.params._idreq.params._id", req.params._id);
-        console.log("user_id", req.body);
-
+        console.log("Item ID:", _id);
+        console.log("User ID:", user_id);
 
         const userCart = await Carts.findOne({
-            user_id: new mongoose.Types.ObjectId(req.body.user_id),
+            user_id: new mongoose.Types.ObjectId(user_id),
             status: 'pending'
-        })
-
-        console.log("userCart", userCart);
-
-        const index = userCart?.items?.findIndex(v => v._id == req.params._id)
-        console.log("index", index);
-
-        userCart?.items?.splice(index, 1)
-
-        await userCart.save()
+        });
 
         if (!userCart) {
-            if (!delCart) {
-                return res.status(400).json({
-                    success: false,
-                    data: null,
-                    message: "Cart not deleted"
-                })
-            }
-            res.status(200).json({
-                success: true,
-                data: delCart,
-                message: "Cart deleted"
-            })
+            return res.status(404).json({
+                success: false,
+                data: null,
+                message: "Cart not found"
+            });
         }
 
+        const index = userCart.items.findIndex(
+            v => v._id.toString() === _id
+        );
 
+        if (index === -1) {
+            return res.status(404).json({
+                success: false,
+                data: null,
+                message: "Cart item not found"
+            });
+        }
+
+        userCart.items.splice(index, 1);
+
+        await userCart.save();
+
+        return res.status(200).json({
+            success: true,
+            data: userCart,
+            message: "Cart item deleted successfully"
+        });
 
     } catch (error) {
-        res.status(500).json({
+        console.log("Delete Cart Error:", error);
+
+        return res.status(500).json({
             success: false,
             data: null,
-            message: "Internal server error" + error.message
-        })
+            message: "Internal server error: " + error.message
+        });
     }
-}
-
-
+};
 
 
 

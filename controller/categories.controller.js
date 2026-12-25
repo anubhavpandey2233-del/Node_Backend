@@ -148,11 +148,20 @@ const deleteCategories = async (req, res) => {
 
         console.log("req.params._idreq.params._id", req.params._id);
 
-        const cat = await Categories.findById(req.params._id)
+       const cat = await Categories.findById(req.params._id);
 
-        await deleteImg(cat?.category_img?.public_id)
+if (!cat) {
+    return res.status(404).json({
+        success: false,
+        message: "Category not found"
+    });
+}
 
-        const DeleteCategory = await Categories.findByIdAndDelete(req.params._id)
+if (cat.category_img?.public_id) {
+    await deleteImg(cat.category_img.public_id);
+}
+
+const DeleteCategory = await Categories.findByIdAndDelete(req.params._id);ca
 
         if (!DeleteCategory) {
             return res.status(400).json({
