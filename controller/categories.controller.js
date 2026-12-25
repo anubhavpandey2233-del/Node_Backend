@@ -157,6 +157,7 @@ if (!cat) {
     });
 }
 
+
 if (cat.category_img?.public_id) {
     await deleteImg(cat.category_img.public_id);
 }
