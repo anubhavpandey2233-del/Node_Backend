@@ -15,7 +15,10 @@ const userSchema = new mongoose.Schema(
             type: String,
             trim: true,
         },
-    
+        isforgot: {
+            type: Boolean,
+            default: false
+        },
         social_id: {
             type: String
         },

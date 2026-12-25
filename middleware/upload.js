@@ -19,9 +19,9 @@ const storage = multer.diskStorage({
     })
 
     
-    // cb(null, filePath)
+    cb(null, filePath)
 
-    cb(null, './tmp')
+    // cb(null, './tmp')
   },
   filename: function (req, file, cb) {
     crypto.randomBytes(16, function (err, raw) {

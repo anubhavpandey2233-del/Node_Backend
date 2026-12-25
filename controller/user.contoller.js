@@ -148,8 +148,8 @@ const login = async (req, res) => {
 
 
         return res
-            .cookie("accessToken", accessToken, { secure: true, httpOnly: true, maxAge: 60 * 60 * 1000 ,sameSite: "None"})
-            .cookie("refreshToken", refreshToken, { secure: true, httpOnly: true, maxAge: 24 * 60 * 60 * 1000,sameSite: "None" })
+            .cookie("accessToken", accessToken, { secure: true, httpOnly: true, maxAge: 60 * 60 * 1000, sameSite: "None" })
+            .cookie("refreshToken", refreshToken, { secure: true, httpOnly: true, maxAge: 24 * 60 * 60 * 1000, sameSite: "None" })
             .status(200).
             json({
                 success: true,
@@ -194,7 +194,7 @@ const generateNewTokens = async (req, res) => {
 
         return res
             .cookie("accessToken", accessToken, { secure: true, httpOnly: true, maxAge: 60 * 60 * 1000, sameSite: "None" })
-            .cookie("refreshToken", refreshToken, { secure: true, httpOnly: true, maxAge: 24 * 60 * 60 * 1000 ,sameSite: "None"})
+            .cookie("refreshToken", refreshToken, { secure: true, httpOnly: true, maxAge: 24 * 60 * 60 * 1000, sameSite: "None" })
             .status(200)
             .json({
                 success: true,
@@ -301,8 +301,7 @@ const forgotPassword = async (req, res) => {
         }
 
 
-
-        const update = { otp: otp }
+        const update = { otp: otp, isforgot: true }
 
         const userData = await Users.findOneAndUpdate(
             { email: user.email },
@@ -312,6 +311,7 @@ const forgotPassword = async (req, res) => {
 
 
         console.log("userDatauserDatauserData", userData);
+
 
 
         return res.status(200).json({
@@ -369,18 +369,17 @@ const verifyOtp = async (req, res) => {
     }
 }
 
-
 const changePassword = async (req, res) => {
     //  #swagger.tags = ['User']
     try {
-        const { password, confirm_passord, email } = req.body
-        console.log("password,confirm_passord", password, confirm_passord);
+        const { password, confirm_password, email } = req.body
+        console.log("password,confirm_passord", password, confirm_password);
 
         const user = await Users.findOne({ email })
         console.log("user email", user);
 
 
-        if (password !== confirm_passord) {
+        if (password !== password) {
             return res.status(500).json({
                 success: false,
                 data: null,
@@ -402,6 +401,7 @@ const changePassword = async (req, res) => {
 
 
         console.log("userDatauserDatauserData", userData);
+
 
 
         return res.status(200).json({

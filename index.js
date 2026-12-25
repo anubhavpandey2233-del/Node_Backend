@@ -40,8 +40,8 @@ facebookAuthProvider();
 
 app.use(cors({
   // origin: 'http://127.0.0.1:5500',
-  // origin: 'http://localhost:5173',
-  origin: "https://my-lms-project-seven.vercel.app",
+  origin: 'http://localhost:5173',
+  // origin: "https://my-lms-project-seven.vercel.app",
   // origin: 'https://node-backend-8yihquiya-lms-team6.vercel.app',
   credentials: true
 }))
@@ -60,9 +60,9 @@ app.get("/", (req, res) => {
 })
 
 
-// app.listen(process.env.PORT, () => {
-//   console.log(`Server is running on port ${process.env.PORT}`)
-// })
+app.listen(process.env.PORT, () => {
+  console.log(`Server is running on port ${process.env.PORT}`)
+})
 
 
 module.exports = app
