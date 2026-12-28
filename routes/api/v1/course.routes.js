@@ -18,13 +18,13 @@ router.get('/search', search)
 
 router.post('/postCourse',
     validate(addCourseSchema),
-    auth(['user', 'admin', 'teacher']),
+    // auth(['user', 'admin', 'teacher']),
     upload.array('course_img', 6),
     addCourses)
 
 router.put('/updateCourse/:_id',
     validate(updateCourseSchema),
-    auth(['user', 'admin', 'teacher']),
+    // auth(['user', 'admin', 'teacher']),
     upload.array('course_img', 6),
     editCourse
 )
@@ -32,7 +32,7 @@ router.put('/updateCourse/:_id',
 router.delete(
     '/deleteCourse/:_id',
     validate(deleteCourseSchema),
-    auth(['user', 'admin', 'teacher']),
+    // auth(['user', 'admin', 'teacher']),
     deleteCourse
 )
 

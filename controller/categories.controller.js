@@ -65,81 +65,81 @@ const getAllCategories = async (req, res) => {
 const addCategories = async (req, res) => {
     //  #swagger.tags = ['Category']
 
-/*
-    #swagger.consumes = ['multipart/form-data']
-    #swagger.parameters['category_img'] = {
-        in: 'formData',
-        type: 'file',
-        description: 'Category Image',
-    }
-    #swagger.parameters['name'] = {
-        in: 'formData',
-        type: 'string',
-        description: 'Category Name',
-    }
-    #swagger.parameters['description'] = {
-        in: 'formData',
-        type: 'string',
-        description: 'Category description',
-    }
-}*/
+    /*
+        #swagger.consumes = ['multipart/form-data']
+        #swagger.parameters['category_img'] = {
+            in: 'formData',
+            type: 'file',
+            description: 'Category Image',
+        }
+        #swagger.parameters['name'] = {
+            in: 'formData',
+            type: 'string',
+            description: 'Category Name',
+        }
+        #swagger.parameters['description'] = {
+            in: 'formData',
+            type: 'string',
+            description: 'Category description',
+        }
+    }*/
 
 
-// ************************************************************
+    // ************************************************************
 
-// console.log(req.body);
-// console.log("Controller", req?.files);
+    // console.log(req.body);
+    // console.log("Controller", req?.files);
 
-// let allFiles = []
+    // let allFiles = []
 
-// req?.files?.map((v) => {
-//     allFiles?.push(v.path)
-// })
+    // req?.files?.map((v) => {
+    //     allFiles?.push(v.path)
+    // })
 
-// let obj = {}
+    // let obj = {}
 
-const { public_id, url } = await uploadImg(req?.file?.path)
+    const { public_id, url } = await uploadImg(req?.file?.path)
 
-//     if(req?.body?.category_id !== 'null'){
-//         obj ={...req?.body, category_img: allFiles, parent_category_id:req?.body?.category_id }
-//     }else{
-//         obj = { ...req?.body, category_img: allFiles}
+    //     if(req?.body?.category_id !== 'null'){
+    //         obj ={...req?.body, category_img: allFiles, parent_category_id:req?.body?.category_id }
+    //     }else{
+    //         obj = { ...req?.body, category_img: allFiles}
 
-//     }
+    //     }
 
-//      console.log("objobjobjobjobj",obj)
-// // ..............
-const AddCategory = await Categories?.create({
-    ...req?.body,
-    category_img: {
-        public_id,
-        url
-    }
-});
+    //      console.log("objobjobjobjobj",obj)
+    // // ..............
+    const AddCategory = await Categories?.create({
+        ...req?.body,
+        category_img: {
+            public_id,
+            url
+        }
+    });
 
-await fs.unlinkSync(req?.file?.path)
+    await fs.unlinkSync(req?.file?.path)
 
-try {
-    if (!AddCategory) {
-        return res.status(400).json({
+    try {
+        if (!AddCategory) {
+            return res.status(400).json({
+                success: false,
+                data: null,
+                message: "Category not added"
+            })
+        }
+        res.status(200).json({
+            success: true,
+            data: AddCategory,
+            message: "Category added"
+        })
+
+    } catch (error) {
+        res.status(500).json({
             success: false,
             data: null,
-            message: "Category not added"
+            message: "Internal server error" + error.message
         })
     }
-    res.status(200).json({
-        success: true,
-        data: AddCategory,
-        message: "Category added"
-    })
-
-} catch (error) {
-    res.status(500).json({
-        success: false,
-        data: null,
-        message: "Internal server error" + error.message
-    })
-}
 }
 
 const deleteCategories = async (req, res) => {
@@ -148,21 +148,21 @@ const deleteCategories = async (req, res) => {
 
         console.log("req.params._idreq.params._id", req.params._id);
 
-       const cat = await Categories.findById(req.params._id);
+        const cat = await Categories.findById(req.params._id);
 
-if (!cat) {
-    return res.status(404).json({
-        success: false,
-        message: "Category not found"
-    });
-}
+        if (!cat) {
+            return res.status(404).json({
+                success: false,
+                message: "Category not found"
+            });
+        }
 
 
-if (cat.category_img?.public_id) {
-    await deleteImg(cat.category_img.public_id);
-}
+        if (cat.category_img?.public_id) {
+            await deleteImg(cat.category_img.public_id);
+        }
 
-const DeleteCategory = await Categories.findByIdAndDelete(req.params._id);ca
+        const DeleteCategory = await Categories.findByIdAndDelete(req.params._id);
 
         if (!DeleteCategory) {
             return res.status(400).json({
@@ -191,25 +191,25 @@ const editCategories = async (req, res) => {
     //  #swagger.tags = ['Category']
 
 
-        /*
-        #swagger.consumes = ['multipart/form-data']  
-        #swagger.parameters['category_img'] = {
-            in: 'formData',
-            type: 'file',
-            description: 'Category Image',
-    }
-            #swagger.parameters['name'] = {
-            in: 'formData',
-            type: 'string',
-            description: 'Category Name',
-    }
+    /*
+    #swagger.consumes = ['multipart/form-data']  
+    #swagger.parameters['category_img'] = {
+        in: 'formData',
+        type: 'file',
+        description: 'Category Image',
+}
+        #swagger.parameters['name'] = {
+        in: 'formData',
+        type: 'string',
+        description: 'Category Name',
+}
 
-    #swagger.parameters['description'] = {
-            in: 'formData',
-            type: 'string',
-            description: 'Category description',
-    }
-    */
+#swagger.parameters['description'] = {
+        in: 'formData',
+        type: 'string',
+        description: 'Category description',
+}
+*/
 
 
     try {

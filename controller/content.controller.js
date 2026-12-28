@@ -1,5 +1,6 @@
 const Content = require('../model/content.model')
 const fs = require('fs');
+const { uploadImg } = require('../service/cloudinary');
 
 const getAllContent = async (req, res) => {
     //  #swagger.tags = ['Content']
@@ -109,16 +110,21 @@ const addContent = async (req, res) => {
     
   */
 
-
-
     try {
         console.log("contentData body:", req.body);
         console.log("contentData file:", req.file);
 
+        const { public_id, url } = await uploadImg(req?.file?.path)
+
         const AddContent = await Content.create({
             ...req.body,
-            content_file: req.file?.path
+            content_file: {
+                public_id,
+                url
+            }
         });
+
+        await fs.unlinkSync(req?.file?.path)
 
         return res.status(200).json({
             success: true,

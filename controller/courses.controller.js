@@ -1,6 +1,7 @@
 const Courses = require('../model/courses.model')
 const mongoose = require('mongoose')
 const fs = require('fs');
+const { uploadImg, deleteImg } = require('../service/cloudinary');
 
 const getAllCourses = async (req, res) => {
     // #swagger.tags = ['Course']
@@ -56,28 +57,58 @@ const getCourse = async (req, res) => {
     }
 }
 
+function doSomethingAsync(value) {
+    return new Promise(async (resolve) => {
+        const { public_id, url } = await uploadImg(value)
+        resolve({ public_id, url })
+    });
+}
+
 const addCourses = async (req, res) => {
     //  #swagger.tags = ['Course']
     try {
         console.log("Course body:", req.body);
-        console.log("Course files:", req.files);
+        console.log("Course files:",);
 
-        let allFiles = [];
+        const allFiles = [];
 
-        req.files?.forEach((v) => {
-            allFiles.push(v.path);
-        });
+        req.files?.map(async (v) => {
+            allFiles.push(doSomethingAsync(v));
+        })
 
-        const AddCourse = await Courses.create({
-            ...req.body,
-            course_img: allFiles
-        });
+        Promise.all(allFiles)
+            .then(async(results) => {
+                console.log("All done", results);
 
-        return res.status(200).json({
-            success: true,
-            data: AddCourse,
-            message: "Course added"
-        });
+                req.files?.map(async (v) => {
+                    const { public_id, url } = await uploadImg(v?.path)
+                })
+
+                const AddCourse = await Courses.create({
+                    ...req.body,
+                    course_img: results
+                });
+
+
+                req?.files?.map(async (v) => {
+                    await fs.unlinkSync(v.path)
+
+                })
+
+
+                return res.status(200).json({
+                    success: true,
+                    data: AddCourse,
+                    message: "Course added"
+                });
+
+            })
+            .catch((e) => {
+                // Handle errors here
+            });
+
+
+
 
     } catch (error) {
         console.log("Add Course Error:", error);
@@ -96,6 +127,20 @@ const deleteCourse = async (req, res) => {
 
         console.log("req.params._idreq.params._id", req.params._id);
 
+        const course = await Courses.findById(req.params._id);
+
+        if (!course) {
+            return res.status(404).json({
+                success: false,
+                message: "Course not found"
+            });
+        }
+
+        course.course_img?.map(async (v) => {
+
+            await deleteImg(v.public_id);
+
+        })
 
         const delCourse = await Courses.findByIdAndDelete(req.params._id)
 
@@ -322,7 +367,7 @@ const search = async (req, res) => {
         console.log("filter", filter);
 
         const sortData = {
-            [sortBy] :sortOrder === 'asc' ? 1 : -1
+            [sortBy]: sortOrder === 'asc' ? 1 : -1
         }
 
         console.log(sortData)

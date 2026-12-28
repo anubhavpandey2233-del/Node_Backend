@@ -34,10 +34,14 @@ const coursesSchema = new mongoose.Schema(
             type: String,
             trim: true,
         },
-        course_img: {
-            type: Array,
-            trim: true,
-        },
+        course_img: [{
+            public_id: {
+                type: String,
+            },
+            url: {
+                type: String,
+            }
+        }],
         isActive: {
             type: Boolean
         },

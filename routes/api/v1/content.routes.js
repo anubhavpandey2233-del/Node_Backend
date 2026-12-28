@@ -12,7 +12,7 @@ router.get('/getContent/:_id', getContent)
 
 router.post('/postContent',
     validate(addContentSchema),
-    auth(['user', 'admin', 'teacher']),
+    // auth(['user', 'admin', 'teacher']),
     upload.single('content_file'),
     addContent
 )
@@ -20,14 +20,14 @@ router.post('/postContent',
 router.put(
     '/updateContent/:_id',
     validate(updateContentSchema),
-    auth(['user', 'admin', 'teacher']),
+    // auth(['user', 'admin', 'teacher']),
     editContent
 )
 
 router.delete(
     '/deleteContent/:_id',
     validate(deleteContentSchema),
-    auth(['user', 'admin', 'teacher']),
+    // auth(['user', 'admin', 'teacher']),
     upload.single('content_file'),
     deleteContent
 )

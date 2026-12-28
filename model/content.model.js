@@ -41,8 +41,12 @@ const contentSchema = new mongoose.Schema(
             trim: true,
         },
         content_file: {
-            type: String,
-            trim: true,
+            public_id: {
+                type: String,
+            },
+            url: {
+                type: String,
+            }
         },
 
     },

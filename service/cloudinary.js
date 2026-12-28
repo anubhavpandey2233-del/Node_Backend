@@ -1,4 +1,4 @@
-const cloudinary = require('cloudinary')
+const cloudinary = require('cloudinary').v2
 
 cloudinary.config({
     cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
@@ -12,6 +12,7 @@ const uploadImg = async (imagePath) => {
             use_filename: true,
             unique_filename: false,
             overwrite: true,
+            resource_type: 'auto',
         };
 
         const result = await cloudinary.uploader.upload(imagePath, options);
@@ -39,6 +40,7 @@ const deleteImg = async (public_id) => {
         throw new Error(`Cloudinary doc delete error ${error.message}`)
     }
 }
+
 
 
 module.exports = {
