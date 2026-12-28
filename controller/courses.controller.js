@@ -88,7 +88,7 @@ const addCourses = async (req, res) => {
                     ...req.body,
                     course_img: results
                 });
-
+// https://stackoverflow.com/questions/31426740/how-to-return-many-promises-and-wait-for-them-all-before-doing-other-stuff
 
                 req?.files?.map(async (v) => {
                     await fs.unlinkSync(v.path)
