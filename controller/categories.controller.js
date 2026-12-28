@@ -111,6 +111,11 @@ const addCategories = async (req, res) => {
     // // ..............
     const AddCategory = await Categories?.create({
         ...req?.body,
+            parent_category_id:
+        req.body.category_id && req.body.category_id !== 'null'
+            ? req.body.category_id
+            : null,
+
         category_img: {
             public_id,
             url

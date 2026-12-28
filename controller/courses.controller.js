@@ -59,7 +59,7 @@ const getCourse = async (req, res) => {
 
 function doSomethingAsync(value) {
     return new Promise(async (resolve) => {
-        const { public_id, url } = await uploadImg(value)
+        const { public_id, url } = await uploadImg(value.path)
         resolve({ public_id, url })
     });
 }
